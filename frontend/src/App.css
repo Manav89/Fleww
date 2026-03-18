@@ -1,0 +1,230 @@
+/* ═══════════════════════════════════════════
+   FLEWW — App-level CSS Overrides v3.0
+   Next-Gen White · Black · Amber-Gold
+════════════════════════════════════════════ */
+
+/* ── NAVBAR GLASS ──────────────────────────── */
+nav {
+  backdrop-filter: blur(24px) saturate(200%) brightness(102%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(102%);
+}
+
+/* ── ACTIVE NAV DOT ────────────────────────── */
+.active-nav-link { position: relative; }
+.active-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px; left: 50%;
+  transform: translateX(-50%);
+  width: 5px; height: 5px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.65), 0 0 20px rgba(245, 158, 11, 0.30);
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* ── SEARCHBAR: override any blue hovers ───── */
+.seg-box:hover:not(.seg-active) {
+  background-color: rgba(245, 158, 11, 0.07) !important;
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.18) !important;
+}
+.dark .seg-box:hover:not(.seg-active) {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.22) !important;
+}
+
+/* ── PROPERTY CARD CHIPS ───────────────────── */
+.premium-card span.px-2.py-1.bg-neutral-100,
+.premium-card span.px-2.py-1.bg-neutral-800,
+.group span[class*="bg-neutral-100"],
+.group span[class*="bg-neutral-800"] {
+  background: rgba(245, 158, 11, 0.08) !important;
+  color: #B45309 !important;
+  border: 1px solid rgba(245, 158, 11, 0.18) !important;
+}
+.premium-card .rounded-md {
+  background: rgba(245, 158, 11, 0.07) !important;
+  color: #B45309 !important;
+  border: 1px solid rgba(245, 158, 11, 0.15) !important;
+  font-weight: 700 !important;
+}
+.dark .premium-card .rounded-md {
+  background: rgba(245, 158, 11, 0.12) !important;
+  color: #FBBF24 !important;
+  border-color: rgba(245, 158, 11, 0.22) !important;
+}
+
+/* ── RATING BADGE ──────────────────────────── */
+.premium-card .rounded-lg,
+.premium-card [class*="rounded-lg"] {
+  background: rgba(245, 180, 0, 0.07);
+  border: 1px solid rgba(245, 180, 0, 0.15);
+}
+.dark .premium-card .rounded-lg,
+.dark .premium-card [class*="rounded-lg"] {
+  background: rgba(245, 180, 0, 0.10);
+  border-color: rgba(245, 180, 0, 0.20);
+}
+
+/* ── LOCATION TEXT ─────────────────────────── */
+.premium-card .text-neutral-500 { color: #6B7280 !important; }
+.dark .premium-card .text-neutral-400,
+.dark .premium-card .text-neutral-500 { color: #9CA3AF !important; }
+
+/* ── PRICE BADGE ON IMAGE ──────────────────── */
+.absolute.bottom-4.left-4 {
+  background: rgba(255, 255, 255, 0.97) !important;
+  color: #111827 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+.dark .absolute.bottom-4.left-4 {
+  background: rgba(10, 10, 12, 0.97) !important;
+  color: #f3f4f6 !important;
+}
+
+/* ── FORM LABELS CONTRAST ──────────────────── */
+label.text-neutral-400,
+label[class*="text-neutral-400"],
+.text-xs.font-black.uppercase.text-neutral-400 { color: #6B7280 !important; }
+.dark label.text-neutral-400,
+.dark label[class*="text-neutral-400"],
+.dark .text-xs.font-black.uppercase.text-neutral-400 { color: #9CA3AF !important; }
+
+/* ── CUSTOM SCROLLBAR — Amber ──────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.50); }
+.dark ::-webkit-scrollbar-thumb       { background: rgba(255,255,255,0.12); }
+.dark ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.55); }
+
+/* ── INPUT FOCUS TRANSITIONS ───────────────── */
+input, textarea, select {
+  transition:
+    box-shadow   200ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    background   200ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform    150ms cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* ── GLOBAL BUTTON TAP ─────────────────────── */
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* ── STAT CARD LABELS ──────────────────────── */
+.text-\[10px\].font-black.uppercase.text-neutral-400 {
+  color: #6B7280 !important;
+  letter-spacing: 0.08em;
+}
+.dark .text-\[10px\].font-black.uppercase.text-neutral-400 { color: #9CA3AF !important; }
+
+/* ── MORPH BLOB BACKGROUNDS ────────────────── */
+.blob-gold {
+  background: radial-gradient(ellipse at center, rgba(245,158,11,0.20) 0%, rgba(251,191,36,0.10) 40%, transparent 70%);
+  animation: morphBlob 10s ease-in-out infinite;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+.dark .blob-gold {
+  background: radial-gradient(ellipse at center, rgba(245,158,11,0.12) 0%, rgba(251,191,36,0.06) 40%, transparent 70%);
+}
+
+/* ── SPINNING GOLD BORDER CARD ─────────────── */
+.spinning-border {
+  position: relative;
+  isolation: isolate;
+}
+.spinning-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #F59E0B 60deg,
+    #FCD34D 120deg,
+    #FBBF24 160deg,
+    transparent 200deg
+  );
+  animation: rotateBorder 3s linear infinite;
+  z-index: -1;
+  opacity: 0.55;
+}
+@keyframes rotateBorder {
+  to { transform: rotate(360deg); }
+}
+
+/* ── BUTTON RIPPLE CLICK EFFECT ────────────── */
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.40) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0);
+  border-radius: inherit;
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ripple-btn:active::after {
+  opacity: 1;
+  transform: scale(2.5);
+  transition: none;
+}
+
+/* ── INPUT GOLD ACCENT FOCUS BAR ───────────── */
+.input-gold {
+  position: relative;
+}
+.input-gold::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, #F59E0B, #FCD34D);
+  border-radius: 0 0 0 8px;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.input-gold:focus-within::after { width: 100%; }
+
+/* ── GOLD SHIMMER OVERLAY on hover ─────────── */
+.gold-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.gold-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -150%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(252,211,77,0.50) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0s;
+  pointer-events: none;
+}
+.gold-sheen:hover::after {
+  left: 160%;
+  transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── AMBIENT PAGE GLOW (behind hero text) ───── */
+.page-glow {
+  position: relative;
+}
+.page-glow::before {
+  content: '';
+  position: absolute;
+  top: -60%; left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 200px;
+  background: radial-gradient(ellipse at center, rgba(245,158,11,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(40px);
+}
+.dark .page-glow::before {
+  background: radial-gradient(ellipse at center, rgba(245,158,11,0.18) 0%, transparent 70%);
+}
